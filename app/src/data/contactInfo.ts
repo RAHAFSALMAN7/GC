@@ -1,0 +1,7 @@
+export const CONTACT_PHONE = '+966 13 898 7080'
+export const CONTACT_PHONE_RAW = '+966138987080'
+export const CONTACT_EMAIL = 'admin@gc-eng.com'
+export const CONTACT_SUPPORT = 'Support 24/7'
+export const CONTACT_HOURS_LABEL = 'Operating Hours'
+export const CONTACT_HOURS = 'Sunday – Thursday · 08AM – 8PM'
+export const CONTACT_EMAIL_LABEL = 'Write To Us'

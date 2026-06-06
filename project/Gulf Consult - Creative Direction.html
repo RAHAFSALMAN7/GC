@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gulf Consult — Digital Reinvention · Creative Direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0B0B0D;
+    --ink-2:#08080A;
+    --panel:#111114;
+    --paper:#ECE7DE;
+    --paper-2:#E2DCD0;
+    --fg:#EAE7E0;
+    --fg-dim:#9C988F;
+    --fg-faint:#67635C;
+    --line:rgba(234,231,224,0.12);
+    --line-strong:rgba(234,231,224,0.22);
+    --copper:#C8703F;
+    --copper-bright:#E08A4F;
+    --steel:#6E89AE;
+    --sand:#C9B28C;
+    --green:#7E9B6B;
+    --display:"Space Grotesk",sans-serif;
+    --serif:"Newsreader",Georgia,serif;
+    --mono:"Space Mono",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--fg);
+    font-family:var(--serif);
+    font-size:18px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--copper);color:#0B0B0D;}
+
+  /* ---------- type ---------- */
+  .mono{font-family:var(--mono);font-size:11px;letter-spacing:0.22em;text-transform:uppercase;font-weight:400;}
+  .display{font-family:var(--display);font-weight:500;line-height:0.98;letter-spacing:-0.02em;}
+  h1,h2,h3,h4{font-family:var(--display);font-weight:500;letter-spacing:-0.02em;line-height:1.02;}
+  em,.it{font-style:italic;}
+  a{color:inherit;text-decoration:none;}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:1280px;margin:0 auto;padding:0 48px;}
+  section{position:relative;}
+  .pad{padding:120px 0;}
+  .rule{height:1px;background:var(--line);width:100%;}
+
+  /* ---------- progress + nav ---------- */
+  .progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--copper);z-index:200;}
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:150;display:flex;justify-content:space-between;align-items:center;
+    padding:22px 48px;mix-blend-mode:difference;}
+  .topbar .mono{color:#fff;}
+  .topbar .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--copper);margin-right:10px;vertical-align:middle;mix-blend-mode:normal;}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding-top:120px;padding-bottom:48px;
+    position:relative;overflow:hidden;}
+  .hero-grid{position:absolute;inset:0;z-index:0;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 70% at 70% 40%,#000 30%,transparent 80%);opacity:0.5;}
+  .hero-meta{display:flex;justify-content:space-between;gap:24px;color:var(--fg-dim);position:relative;z-index:2;flex-wrap:wrap;}
+  .hero-center{position:relative;z-index:2;}
+  .hero h1{font-size:clamp(48px,9vw,148px);font-weight:600;letter-spacing:-0.04em;}
+  .hero h1 .thin{font-weight:400;color:var(--fg-dim);}
+  .hero h1 .serif{font-family:var(--serif);font-style:italic;font-weight:300;letter-spacing:-0.01em;}
+  .hero-sub{max-width:540px;margin-top:36px;color:var(--fg-dim);font-size:19px;}
+  .hero-foot{display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:2;gap:24px;flex-wrap:wrap;}
+  .scrollcue{display:flex;align-items:center;gap:12px;color:var(--fg-dim);}
+  .scrollcue .bar{width:1px;height:40px;background:var(--line-strong);position:relative;overflow:hidden;}
+  .scrollcue .bar::after{content:"";position:absolute;top:-40px;left:0;width:1px;height:40px;background:var(--copper);animation:drop 2.4s cubic-bezier(.4,0,.2,1) infinite;}
+  @keyframes drop{0%{top:-40px}60%,100%{top:40px}}
+
+  /* ---------- generic section header ---------- */
+  .sec-head{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:start;}
+  .sec-head .idx{color:var(--copper);}
+  .sec-head h2{font-size:clamp(30px,4.4vw,60px);}
+  .sec-head .lede{margin-top:28px;max-width:680px;color:var(--fg-dim);font-size:21px;line-height:1.5;}
+  .sec-head .lede em{color:var(--fg);}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.6,.2,1),transform 1s cubic-bezier(.2,.6,.2,1);}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* ---------- brand essence ---------- */
+  .essence{display:grid;grid-template-columns:repeat(12,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:64px;}
+  .essence > div{background:var(--ink);padding:34px 30px;}
+  .essence .big{grid-column:span 5;background:var(--ink-2);}
+  .essence .big .num{font-family:var(--display);font-size:clamp(44px,6vw,84px);font-weight:600;letter-spacing:-0.03em;line-height:1;}
+  .essence .big .num .small{font-size:0.4em;color:var(--copper);vertical-align:super;}
+  .essence .big .cap{color:var(--fg-dim);margin-top:14px;}
+  .essence .span4{grid-column:span 4;}
+  .essence .span3{grid-column:span 3;}
+  .essence .span7{grid-column:span 7;}
+  .essence h4{font-size:18px;margin-bottom:10px;}
+  .essence p{font-size:16px;color:var(--fg-dim);line-height:1.55;}
+  .essence .mono{color:var(--copper);margin-bottom:18px;display:block;}
+
+  /* pillars */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px;}
+  .pillars > div{background:var(--ink);padding:36px 30px;}
+  .pillars h4{font-size:22px;margin-bottom:14px;}
+  .pillars .tag{color:var(--copper);}
+  .pillars p{font-size:15px;color:var(--fg-dim);}
+  .pillars ul{list-style:none;margin-top:18px;}
+  .pillars li{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--fg-faint);padding:7px 0;border-top:1px solid var(--line);}
+
+  /* ---------- audit ---------- */
+  .audit-section{background:var(--paper);color:var(--ink);}
+  .audit-section .mono{color:#8a5a38;}
+  .audit-section .sec-head h2{color:var(--ink);}
+  .audit-section .sec-head .lede{color:#56514a;}
+  .audit-section .sec-head .lede em{color:var(--ink);}
+  .audit-section .sec-head .idx{color:var(--copper);}
+  .teardown{margin-top:64px;border-top:1px solid rgba(11,11,13,0.16);}
+  .flaw{display:grid;grid-template-columns:64px 1fr 1.1fr;gap:40px;padding:30px 0;border-bottom:1px solid rgba(11,11,13,0.16);align-items:baseline;
+    transition:background .4s;}
+  .flaw:hover{background:rgba(11,11,13,0.03);}
+  .flaw .n{font-family:var(--mono);font-size:12px;color:var(--copper);}
+  .flaw h4{font-size:23px;color:var(--ink);}
+  .flaw .desc{color:#56514a;font-size:17px;line-height:1.5;}
+  .flaw .desc .ev{display:block;margin-top:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:#9a7050;}
+
+  /* opportunity band */
+  .band{background:var(--ink-2);text-align:center;padding:130px 0;}
+  .band .q{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(28px,4.4vw,58px);line-height:1.18;max-width:1000px;margin:0 auto;letter-spacing:-0.01em;}
+  .band .q b{font-style:normal;font-family:var(--display);font-weight:500;color:var(--copper);}
+  .band .attrib{margin-top:40px;color:var(--fg-dim);}
+
+  /* ---------- directions ---------- */
+  .dir{padding:120px 0;border-top:1px solid var(--line);position:relative;}
+  .dir-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;}
+  .dir-tag{display:inline-flex;align-items:center;gap:14px;color:var(--copper);}
+  .dir-tag .ln{width:48px;height:1px;background:var(--copper);}
+  .dir-name{font-size:clamp(46px,7.5vw,108px);font-weight:600;letter-spacing:-0.04em;margin-top:18px;line-height:0.92;}
+  .dir-name .serif{font-family:var(--serif);font-style:italic;font-weight:300;color:var(--fg-dim);}
+  .dir-essence{color:var(--fg-dim);font-size:20px;line-height:1.5;padding-bottom:8px;}
+  .dir-essence b{color:var(--fg);font-family:var(--display);font-weight:500;}
+
+  .mood{margin-top:56px;border:1px solid var(--line);position:relative;overflow:hidden;border-radius:2px;}
+  .facets{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);margin-top:56px;border:1px solid var(--line);}
+  .facet{background:var(--ink);padding:34px 32px;}
+  .facet .lab{display:flex;align-items:center;gap:12px;color:var(--copper);margin-bottom:16px;}
+  .facet .lab .k{width:6px;height:6px;background:var(--copper);border-radius:50%;}
+  .facet h4{font-size:17px;color:var(--fg-dim);font-family:var(--mono);font-weight:400;letter-spacing:0.12em;text-transform:uppercase;font-size:11px;margin-bottom:14px;}
+  .facet p{font-size:16.5px;line-height:1.55;color:#cfcbc3;}
+  .facet p .hl{color:var(--copper-bright);font-style:italic;font-family:var(--serif);}
+  .facet.wide{grid-column:span 2;}
+  .standout{margin-top:1px;background:var(--ink-2);padding:36px 32px;border:1px solid var(--line);border-top:none;}
+  .standout .lab{color:var(--copper);}
+  .standout p{font-size:20px;line-height:1.5;font-family:var(--serif);color:var(--fg);max-width:900px;}
+  .standout p b{font-family:var(--display);font-weight:500;font-style:normal;}
+
+  /* mood specimen interiors */
+  .specimen{display:grid;grid-template-columns:1.3fr 1fr;min-height:420px;}
+  .specimen .left{padding:44px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;}
+  .specimen .right{border-left:1px solid var(--line);display:flex;flex-direction:column;}
+  .swatches{display:flex;height:64px;}
+  .swatches span{flex:1;}
+  .sw-row{display:flex;align-items:center;gap:14px;padding:16px 24px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--fg-dim);}
+  .sw-chip{width:26px;height:26px;border-radius:3px;flex:none;border:1px solid rgba(255,255,255,0.14);}
+  .type-spec{font-family:var(--display);line-height:0.95;letter-spacing:-0.03em;}
+
+  /* dir1 — blueprint */
+  .d1-left{background:
+    repeating-linear-gradient(0deg,transparent,transparent 31px,rgba(110,137,174,0.16) 31px,rgba(110,137,174,0.16) 32px),
+    repeating-linear-gradient(90deg,transparent,transparent 31px,rgba(110,137,174,0.16) 31px,rgba(110,137,174,0.16) 32px),
+    #0d1116;}
+  .d1-left .big{font-family:var(--display);font-weight:600;font-size:clamp(40px,6vw,88px);letter-spacing:-0.04em;color:#dfe6ef;line-height:0.9;}
+  .d1-left .big .u{color:var(--steel);}
+  .d1-tick{position:absolute;font-family:var(--mono);font-size:9px;color:var(--steel);letter-spacing:0.1em;}
+
+  /* dir2 — monument */
+  .d2-left{background:linear-gradient(180deg,#0a0a0b,#161310);}
+  .d2-left .big{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(46px,7vw,104px);color:var(--paper);letter-spacing:-0.01em;line-height:0.92;}
+  .d2-left .frame{position:absolute;inset:18px;border:1px solid rgba(236,231,222,0.18);pointer-events:none;}
+
+  /* dir3 — kinetic */
+  .d3-left{background:radial-gradient(circle at 30% 30%,#15110c,#0a0a0b);position:relative;}
+  .d3-left .big{font-family:var(--display);font-weight:700;font-size:clamp(40px,6.4vw,96px);letter-spacing:-0.05em;line-height:0.86;
+    background:linear-gradient(120deg,#E08A4F,#C9B28C 50%,#6E89AE);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .d3-node{position:absolute;border-radius:50%;background:var(--copper);box-shadow:0 0 0 1px rgba(224,138,79,0.4),0 0 30px rgba(224,138,79,0.5);}
+  .d3-line{position:absolute;height:1px;background:linear-gradient(90deg,rgba(224,138,79,0.6),transparent);transform-origin:left;}
+
+  /* ---------- compare ---------- */
+  .compare{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;border:1px solid var(--line);margin-top:64px;font-size:15px;}
+  .compare > div{padding:20px 22px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);}
+  .compare > div:nth-child(4n){border-right:none;}
+  .compare .rowlab{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--fg-faint);}
+  .compare .hd{font-family:var(--display);font-weight:600;font-size:18px;color:var(--fg);background:var(--ink-2);}
+  .compare .hd .mono{display:block;color:var(--copper);margin-top:6px;}
+  .compare .cell{color:var(--fg-dim);line-height:1.4;}
+
+  /* ---------- reco ---------- */
+  .reco{background:var(--paper);color:var(--ink);}
+  .reco .mono{color:#8a5a38;}
+  .reco h2{color:var(--ink);font-size:clamp(34px,5vw,68px);max-width:1000px;letter-spacing:-0.03em;}
+  .reco h2 em{font-family:var(--serif);font-weight:300;}
+  .reco .body{max-width:720px;margin-top:32px;font-size:20px;color:#3f3a33;line-height:1.55;}
+  .reco .body b{color:var(--ink);font-family:var(--display);font-weight:500;}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(11,11,13,0.14);border:1px solid rgba(11,11,13,0.14);margin-top:72px;}
+  .steps > div{background:var(--paper);padding:30px 26px;}
+  .steps .n{font-family:var(--mono);font-size:11px;color:var(--copper);letter-spacing:0.1em;}
+  .steps h4{font-size:21px;color:var(--ink);margin:16px 0 10px;}
+  .steps p{font-size:14.5px;color:#56514a;line-height:1.5;}
+
+  /* footer */
+  footer{padding:90px 0 60px;border-top:1px solid var(--line);}
+  .foot-grid{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;}
+  .foot-grid .big{font-family:var(--display);font-weight:600;font-size:clamp(40px,7vw,96px);letter-spacing:-0.04em;line-height:0.9;}
+  .foot-grid .big .serif{font-family:var(--serif);font-style:italic;font-weight:300;color:var(--fg-dim);}
+  .foot-meta{color:var(--fg-faint);text-align:right;}
+
+  @media(max-width:900px){
+    .wrap{padding:0 24px;}
+    .topbar{padding:18px 24px;}
+    .sec-head{grid-template-columns:1fr;gap:18px;}
+    .essence > div,.essence .big,.essence .span4,.essence .span3,.essence .span7{grid-column:span 12;}
+    .pillars,.steps,.facets{grid-template-columns:1fr;}
+    .facet.wide{grid-column:span 1;}
+    .flaw{grid-template-columns:1fr;gap:8px;}
+    .dir-head{grid-template-columns:1fr;gap:24px;}
+    .specimen{grid-template-columns:1fr;}
+    .specimen .right{border-left:none;border-top:1px solid var(--line);}
+    .compare{grid-template-columns:1fr;}
+    .compare > div{border-right:none;}
+    .pad{padding:80px 0;}
+    .band{padding:90px 0;}
+    .dir{padding:80px 0;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    .scrollcue .bar::after{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="topbar">
+  <span class="mono"><span class="dot"></span>Gulf Consult · Digital Reinvention</span>
+  <span class="mono">Creative Direction / 2026</span>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero wrap" data-screen-label="Hero">
+  <div class="hero-grid"></div>
+  <div class="hero-meta mono">
+    <span>Confidential — Strategy Document</span>
+    <span>Phase 01 / Direction before Design</span>
+    <span>Architects &amp; Engineers · Est. 1980</span>
+  </div>
+  <div class="hero-center">
+    <h1 class="display">Building the<br /><span class="serif">digital</span> <span class="thin">monument</span><br />for a firm that<br />builds <span class="serif">the real one.</span></h1>
+    <p class="hero-sub">A ground-up reinvention of the Gulf Consult web experience — not a redesign of the old site, but a new digital architecture for forty years of engineering credibility. This document defines the strategy and three creative directions before a single screen is drawn.</p>
+  </div>
+  <div class="hero-foot">
+    <div class="scrollcue mono"><span class="bar"></span>Scroll — strategy &amp; concepts</div>
+    <span class="mono">gc-eng.com → <span style="color:var(--copper)">reimagined</span></span>
+  </div>
+</header>
+
+<!-- ============ 01 BRIEF ============ -->
+<section class="pad wrap" data-screen-label="Brief">
+  <div class="sec-head reveal">
+    <div>
+      <span class="mono idx">01 — The Brief</span>
+    </div>
+    <div>
+      <h2>Keep the substance.<br />Reinvent everything else.</h2>
+      <p class="lede">Gulf Consult has the one thing money can't manufacture: <em>four decades of built proof.</em> The brief is to preserve the company's information, services, projects and credibility — and rebuild the experience around them so the digital presence finally matches the engineering. We start with <em>direction, not decoration</em>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 BRAND ANALYSIS ============ -->
+<section class="pad wrap" data-screen-label="Brand">
+  <div class="sec-head reveal">
+    <div><span class="mono idx">02 — The Brand</span></div>
+    <div>
+      <h2>Who Gulf Consult is</h2>
+      <p class="lede">A multidisciplinary engineering &amp; architecture consultancy in <em>Al Khobar, Saudi Arabia</em> — established 1980, steered for four decades under the leadership of Engr. Ali K. Al-Harbi. Hundreds of projects across the Eastern Province, many of them landmark industrial and architectural works.</p>
+    </div>
+  </div>
+
+  <div class="essence reveal">
+    <div class="big">
+      <div class="num">40<span class="small">yrs</span></div>
+      <div class="cap">of continuous practice since 1980 — the single most valuable, least-told asset in the current experience.</div>
+    </div>
+    <div class="span4">
+      <span class="mono">Disciplines</span>
+      <h4>Three integrated arms</h4>
+      <p>Engineering (Civil &amp; Structural, Mechanical &amp; Piping, Electrical, Environmental); Architecture &amp; Planning; Project Management &amp; Supervision — delivered as one coordinated consultancy.</p>
+    </div>
+    <div class="span3">
+      <span class="mono">Territory</span>
+      <h4>Eastern Province, KSA</h4>
+      <p>Al Khobar, Dammam, Jubail, Ras Al Khair, Hafer Al-Batin — the industrial heartland of the Kingdom.</p>
+    </div>
+    <div class="span7">
+      <span class="mono">Landmark Work</span>
+      <h4>Heavy, real, consequential</h4>
+      <p>Land Rig at Ras Al Khair · TEDA, 3rd Industrial City Dammam · Aasia Allied Factories, Royal Commission Jubail · Al-Jomiah (Pepsi) Bottling Plants, Hafer Al-Batin. Complete design and project management on each — the kind of work that signals capability, not just taste.</p>
+    </div>
+    <div class="span4">
+      <span class="mono">Character</span>
+      <h4>Functional design, attractive outlook</h4>
+      <p>The firm describes its own work as functional design wedded to architectural outlook. That tension — engineering rigor meeting visual ambition — is the brand's truest note.</p>
+    </div>
+  </div>
+
+  <div class="pillars reveal">
+    <div>
+      <span class="mono tag">Brand Truth 01</span>
+      <h4>Proof over promises</h4>
+      <p>Forty years of completed, photographable, walk-through-able projects. The brand should never have to <em>claim</em> credibility — it can simply show it.</p>
+      <ul><li>Hundreds of delivered projects</li><li>Multi-decade client relationships</li><li>End-to-end delivery</li></ul>
+    </div>
+    <div>
+      <span class="mono tag">Brand Truth 02</span>
+      <h4>Engineer's precision</h4>
+      <p>This is a firm of structures, loads, systems and tolerances. The visual language can be honestly technical — grids, measurement, drawing — without ever feeling cold.</p>
+      <ul><li>Civil · Structural · MEP</li><li>Documentation &amp; supervision</li><li>Standards &amp; certification</li></ul>
+    </div>
+    <div>
+      <span class="mono tag">Brand Truth 03</span>
+      <h4>Builder of the Kingdom</h4>
+      <p>Gulf Consult's work is inseparable from Saudi Arabia's industrial growth. The new experience can position the firm inside the national story — heritage <em>and</em> Vision 2030.</p>
+      <ul><li>Eastern Province roots</li><li>Industrial + civic scale</li><li>Next four decades ahead</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 AUDIT ============ -->
+<section class="pad audit-section" data-screen-label="Audit">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="mono idx">03 — The Teardown</span></div>
+      <div>
+        <h2>Where the current<br />experience fails</h2>
+        <p class="lede">The existing gc-eng.com is a 2018 template carrying a world-class portfolio like cargo it doesn't know it has. Honest critique, so we know exactly what to fix.</p>
+      </div>
+    </div>
+
+    <div class="teardown reveal">
+      <div class="flaw">
+        <span class="n">F01</span>
+        <h4>The legacy is buried</h4>
+        <p class="desc">Forty years of landmark work is reduced to four small thumbnails and a paragraph. The single biggest competitive advantage is treated as a footer afterthought.<span class="ev">Evidence — “Latest Projects” shown as 4 low-res cards</span></p>
+      </div>
+      <div class="flaw">
+        <span class="n">F02</span>
+        <h4>Duplicated, placeholder copy</h4>
+        <p class="desc">Environmental, Project Management and Architecture service blurbs are visibly copy-pasted from the Electrical description. It reads as unfinished — and quietly undermines trust.<span class="ev">Evidence — identical text across 3 service cards</span></p>
+      </div>
+      <div class="flaw">
+        <span class="n">F03</span>
+        <h4>No story, no hierarchy</h4>
+        <p class="desc">Everything shouts at one volume: quote banners, hours, phone numbers, careers, all competing above the work. There's no narrative spine guiding a visitor from “who” to “proof” to “contact”.<span class="ev">Evidence — flat template, repeated CTAs</span></p>
+      </div>
+      <div class="flaw">
+        <span class="n">F04</span>
+        <h4>Generic template skin</h4>
+        <p class="desc">Stock business-template chrome, default fonts, autoplay background video and clip-art icons. Nothing on the page could only belong to an engineering firm of this stature.<span class="ev">Evidence — boxed cards, generic iconography</span></p>
+      </div>
+      <div class="flaw">
+        <span class="n">F05</span>
+        <h4>Broken &amp; dated plumbing</h4>
+        <p class="desc">Dead social links, a 2018 copyright, legacy .aspx stack, no Arabic, weak mobile behavior and unoptimised imagery. Technically it signals a firm frozen in the last decade.<span class="ev">Evidence — malformed LinkedIn URL, © 2018</span></p>
+      </div>
+      <div class="flaw">
+        <span class="n">F06</span>
+        <h4>Credibility left unproven</h4>
+        <p class="desc">No case studies, no client logos with weight, no numbers, no certifications surfaced with pride. A firm this experienced should overwhelm with evidence — instead it asks to be taken on faith.<span class="ev">Evidence — no metrics, thin project depth</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OPPORTUNITY BAND ============ -->
+<section class="band wrap" data-screen-label="Opportunity">
+  <p class="q reveal">Most engineering firms hide behind stock photos and corporate blue.<br />Gulf Consult can do the opposite — <b>let the engineering itself become the interface.</b></p>
+  <p class="attrib mono reveal">The strategic opening · 04</p>
+</section>
+
+<!-- ============ DIRECTIONS INTRO ============ -->
+<section class="pad wrap" data-screen-label="DirectionsIntro">
+  <div class="sec-head reveal">
+    <div><span class="mono idx">05 — Three Directions</span></div>
+    <div>
+      <h2>Three ways to build it</h2>
+      <p class="lede">Three genuinely different creative territories — not three colour schemes. Each is internally complete, each could win an award, each makes a different bet about what Gulf Consult wants to feel like. They are designed to be <em>mixed and matched</em>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIRECTION 1 — BLUEPRINT ============ -->
+<section class="dir wrap" data-screen-label="Direction 1">
+  <div class="dir-head reveal">
+    <div>
+      <span class="dir-tag mono"><span class="ln"></span>Direction I</span>
+      <div class="dir-name display">The Living<br /><span class="serif">Blueprint</span></div>
+    </div>
+    <p class="dir-essence">Editorial, precise, unmistakably engineered. The website behaves like a <b>technical drawing that came to life</b> — measured grids, drafting lines, and Swiss-grade typography. Restraint as a flex.</p>
+  </div>
+
+  <div class="mood reveal">
+    <div class="specimen">
+      <div class="left d1-left">
+        <span class="d1-tick" style="top:18px;left:24px;">0,0</span>
+        <span class="d1-tick" style="top:18px;right:24px;">SCALE 1:100</span>
+        <span class="d1-tick" style="bottom:18px;left:24px;">REV — A</span>
+        <div class="big">GC<span class="u">·</span>1980<br />ENGINEERED<br /><span class="u">FOR PROOF</span></div>
+        <span class="d1-tick" style="bottom:18px;right:24px;">DWG / 001</span>
+      </div>
+      <div class="right">
+        <div class="swatches">
+          <span style="background:#0d1116"></span><span style="background:#1b2531"></span>
+          <span style="background:#6E89AE"></span><span style="background:#ECE7DE"></span><span style="background:#C8703F"></span>
+        </div>
+        <div class="sw-row"><span class="sw-chip" style="background:#0d1116"></span>Ink / Drafting Black — #0D1116</div>
+        <div class="sw-row"><span class="sw-chip" style="background:#6E89AE"></span>Blueprint Steel — #6E89AE</div>
+        <div class="sw-row"><span class="sw-chip" style="background:#ECE7DE"></span>Vellum Paper — #ECE7DE</div>
+        <div class="sw-row"><span class="sw-chip" style="background:#C8703F"></span>Survey Copper — #C8703F</div>
+        <div class="sw-row" style="border-bottom:none;flex:1;align-items:flex-end;">Space Grotesk · Newsreader · Space Mono</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="facets reveal">
+    <div class="facet">
+      <h4>Visual Style</h4>
+      <p>Monochrome drafting palette — ink, vellum, steel-blue line — with a single <span class="hl">survey-copper</span> accent for emphasis. Hairline grids and dimension lines are visible structure, not decoration. Type does the heavy lifting: large grotesque headlines, an editorial serif for human moments, mono for technical labels and coordinates.</p>
+    </div>
+    <div class="facet">
+      <h4>User Experience</h4>
+      <p>Calm, generous, document-like. The visitor reads the firm like a beautifully set report — clear spine from heritage → disciplines → proof → contact. Projects open as <span class="hl">measured case studies</span> with specs, drawings and outcomes, not galleries. Bilingual EN/AR by design.</p>
+    </div>
+    <div class="facet">
+      <h4>Animation Approach</h4>
+      <p>Restrained and mechanical. Lines <span class="hl">draw themselves</span> on scroll, dimensions tick into place, numbers count up like an instrument. Grid coordinates update as you move. Nothing bounces — everything settles, the way a drawing snaps to a grid. Motion signals precision.</p>
+    </div>
+    <div class="facet">
+      <h4>Layout Philosophy</h4>
+      <p>A strict, exposed column grid the user can almost feel. Asymmetric editorial spreads, wide margins, baseline rhythm. The grid is never hidden — it's the brand. Whitespace communicates confidence: a firm with this much proof doesn't need to crowd the page.</p>
+    </div>
+    <div class="facet wide">
+      <h4>Imagery &amp; Video</h4>
+      <p>Photography treated like archival plates — duotone or desaturated, framed inside captioned drawing borders with scale bars and project codes. Technical drawings, plans and sections become hero imagery in their own right. Video appears as muted, slow <span class="hl">construction documentation</span> — cranes, pours, surveys — clipped into the grid, never a full-bleed autoplay spectacle.</p>
+    </div>
+  </div>
+  <div class="standout reveal">
+    <div class="facet" style="padding:0;background:none;border:none;">
+      <div class="lab" style="color:var(--copper);margin-bottom:14px;"><span class="k" style="background:var(--copper)"></span><span class="mono">Why it stands out</span></div>
+      <p>Engineering sites default to glossy stock photos and corporate gradients. This does the opposite — it makes the <b>discipline of engineering</b> the aesthetic. It looks like no one else in the category because it's honest about what the firm actually does, and editorial restraint reads as quiet authority earned over forty years.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIRECTION 2 — MONUMENT ============ -->
+<section class="dir wrap" data-screen-label="Direction 2">
+  <div class="dir-head reveal">
+    <div>
+      <span class="dir-tag mono"><span class="ln"></span>Direction II</span>
+      <div class="dir-name display">The<br /><span class="serif">Monument</span></div>
+    </div>
+    <p class="dir-essence">Cinematic, immersive, emotional. The website is a <b>gallery of what the firm has built</b> — full-bleed imagery, monumental typography, and a slow, deliberate scroll that feels like walking through the work at scale.</p>
+  </div>
+
+  <div class="mood reveal">
+    <div class="specimen">
+      <div class="left d2-left">
+        <div class="frame"></div>
+        <span class="mono" style="color:rgba(236,231,222,0.6)">Ras Al Khair · Jubail · Dammam</span>
+        <div class="big">We don't<br /><em>describe</em><br />the work.</div>
+        <span class="mono" style="color:rgba(236,231,222,0.5)">Scroll to walk through it ↓</span>
+      </div>
+      <div class="right">
+        <div class="swatches">
+          <span style="background:#0a0a0b"></span><span style="background:#161310"></span>
+          <span style="background:#C9B28C"></span><span style="background:#ECE7DE"></span><span style="background:#C8703F"></span>
+        </div>
+        <div class="sw-row"><span class="sw-chip" style="background:#0a0a0b"></span>Obsidian — #0A0A0B</div>
+        <div class="sw-row"><span class="sw-chip" style="background:#161310"></span>Burnt Umber — #161310</div>
+        <div class="sw-row"><span class="sw-chip" style="background:#C9B28C"></span>Desert Sand — #C9B28C</div>
+        <div class="sw-row"><span class="sw-chip" style="background:#ECE7DE"></span>Limestone — #ECE7DE</div>
+        <div class="sw-row" style="border-bottom:none;flex:1;align-items:flex-end;">Newsreader Display · Space Grotesk</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="facets reveal">
+    <div class="facet">
+      <h4>Visual Style</h4>
+      <p>Dark, warm and architectural. Obsidian and burnt-umber grounds let <span class="hl">photography glow</span> like lit stone. Desert-sand and limestone neutrals nod to material and place. Enormous editorial-serif headlines carry gravitas; the palette feels less “tech company”, more <span class="hl">national museum</span>.</p>
+    </div>
+    <div class="facet">
+      <h4>User Experience</h4>
+      <p>Slow, cinematic, story-led. The homepage is a <span class="hl">guided procession</span> through signature projects — each arriving full-screen, holding attention, then handing off to the next. Information reveals on demand; the default state is awe. Best-in-class on a large screen, graceful on mobile.</p>
+    </div>
+    <div class="facet">
+      <h4>Animation Approach</h4>
+      <p>Scroll-driven cinematography. <span class="hl">Parallax depth</span>, slow image scaling (the Ken Burns of architecture), text that rises through the frame, soft cross-dissolves between projects. Timing is unhurried and weighty — every transition feels like the camera settling on something monumental.</p>
+    </div>
+    <div class="facet">
+      <h4>Layout Philosophy</h4>
+      <p>Full-bleed first. Edge-to-edge image stages alternating with tightly-set caption columns. Content is sequenced like a film reel rather than tiled like a grid — one powerful idea per viewport, deliberate pacing, dramatic negative space between acts.</p>
+    </div>
+    <div class="facet wide">
+      <h4>Imagery &amp; Video</h4>
+      <p>The hero of the whole direction. Large-format, beautifully colour-graded photography of completed works — interiors, façades, infrastructure at golden hour. Looping <span class="hl">cinemagraphs</span> and aerial drone footage of real Gulf Consult sites play full-bleed behind type. This direction lives or dies on image quality, so it doubles as a brief: commission a proper architectural photography + film shoot of the portfolio.</p>
+    </div>
+  </div>
+  <div class="standout reveal">
+    <div class="facet" style="padding:0;background:none;border:none;">
+      <div class="lab" style="color:var(--copper);margin-bottom:14px;"><span class="k" style="background:var(--copper)"></span><span class="mono">Why it stands out</span></div>
+      <p>It treats a B2B engineering firm with the production values of a <b>luxury architecture or cultural brand</b>. Competitors talk about capability in bullet points; Gulf Consult would simply immerse you in the scale and beauty of what it has already delivered. Emotional, premium, and almost impossible to forget.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIRECTION 3 — KINETIC ============ -->
+<section class="dir wrap" data-screen-label="Direction 3">
+  <div class="dir-head reveal">
+    <div>
+      <span class="dir-tag mono"><span class="ln"></span>Direction III</span>
+      <div class="dir-name display">The Living<br /><span class="serif">System</span></div>
+    </div>
+    <p class="dir-essence">Interactive, data-driven, future-facing. The website is a <b>navigable map of the firm's footprint</b> — an explorable “digital twin” where projects, disciplines and the Kingdom itself become an interface you move through.</p>
+  </div>
+
+  <div class="mood reveal">
+    <div class="specimen">
+      <div class="left d3-left" id="d3stage">
+        <span class="mono" style="color:rgba(201,178,140,0.7);position:relative;z-index:2;">Eastern Province · live index</span>
+        <div class="big" style="position:relative;z-index:2;">EXPLORE<br />THE<br />NETWORK</div>
+        <span class="mono" style="color:rgba(201,178,140,0.6);position:relative;z-index:2;">312 nodes · 4 disciplines · 1 firm</span>
+      </div>
+      <div class="right">
+        <div class="swatches">
+          <span style="background:#0a0a0b"></span><span style="background:#15110c"></span>
+          <span style="background:#6E89AE"></span><span style="background:#C9B28C"></span><span style="background:#E08A4F"></span>
+        </div>
+        <div class="sw-row"><span class="sw-chip" style="background:#0a0a0b"></span>Void — #0A0A0B</div>
+        <div class="sw-row"><span class="sw-chip" style="background:#E08A4F"></span>Signal Copper — #E08A4F</div>
+        <div class="sw-row"><span class="sw-chip" style="background:#6E89AE"></span>Data Steel — #6E89AE</div>
+        <div class="sw-row"><span class="sw-chip" style="background:#C9B28C"></span>Sand Index — #C9B28C</div>
+        <div class="sw-row" style="border-bottom:none;flex:1;align-items:flex-end;">Space Grotesk · Space Mono · live WebGL</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="facets reveal">
+    <div class="facet">
+      <h4>Visual Style</h4>
+      <p>Dark, luminous, instrument-like. A near-black canvas lit by <span class="hl">glowing nodes and connective lines</span>, copper-and-steel signal colours, and crisp mono data labels. It feels like a control room or a satellite view — high-tech, but warmed by desert-sand tones so it never reads cold or generic-startup.</p>
+    </div>
+    <div class="facet">
+      <h4>User Experience</h4>
+      <p>Exploratory and playful within rigor. Instead of pages, the visitor <span class="hl">navigates a map</span>: pan across the Eastern Province, filter by discipline, click a node to expand a project. Heritage becomes a scrubbable 1980→2026 timeline. Curiosity drives the journey; the firm's breadth is felt by exploring it.</p>
+    </div>
+    <div class="facet">
+      <h4>Animation Approach</h4>
+      <p>Real-time and generative. <span class="hl">Physics-based nodes</span>, animated connection lines, smooth WebGL camera moves between states, numbers and data ticking live. Hover ripples, magnetic cursors, particle fields. Motion isn't decoration here — it <em>is</em> the navigation model.</p>
+    </div>
+    <div class="facet">
+      <h4>Layout Philosophy</h4>
+      <p>Canvas over document. A persistent interactive stage with floating, glass-like UI panels that slide in with detail. Spatial rather than vertical — zoom, layers and depth replace scroll as the primary axis. Conventional scrollable pages exist underneath as a robust fallback.</p>
+    </div>
+    <div class="facet wide">
+      <h4>Imagery &amp; Video</h4>
+      <p>Imagery lives <span class="hl">inside the system</span> — each node previews a project on hover, expanding to photography, plans and a short build film. Maps, satellite tiles and schematic overlays are first-class visuals. Video is modular and contextual: short, muted clips that load per-node rather than one heavy hero reel — keeping the experience fast despite the spectacle.</p>
+    </div>
+  </div>
+  <div class="standout reveal">
+    <div class="facet" style="padding:0;background:none;border:none;">
+      <div class="lab" style="color:var(--copper);margin-bottom:14px;"><span class="k" style="background:var(--copper)"></span><span class="mono">Why it stands out</span></div>
+      <p>No engineering consultancy in the region presents itself as an <b>explorable living system</b>. It reframes “40 years of projects” from a static list into an interactive proof-of-scale, and aligns the brand with Vision-2030 futurism. It's the boldest, most ownable, most press-worthy of the three — and the most ambitious to build.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section class="pad wrap" data-screen-label="Compare">
+  <div class="sec-head reveal">
+    <div><span class="mono idx">06 — At a glance</span></div>
+    <div>
+      <h2>How to choose</h2>
+      <p class="lede">The directions trade off differently across feel, risk and effort. They also <em>combine</em> — e.g. Blueprint's rigor as the system, with Monument's photography on project pages.</p>
+    </div>
+  </div>
+  <div class="compare reveal">
+    <div class="rowlab"></div>
+    <div class="hd">Living Blueprint<span class="mono">Direction I</span></div>
+    <div class="hd">The Monument<span class="mono">Direction II</span></div>
+    <div class="hd">Living System<span class="mono">Direction III</span></div>
+
+    <div class="rowlab">Feels like</div>
+    <div class="cell">A precise technical journal</div>
+    <div class="cell">A cinematic museum of work</div>
+    <div class="cell">A control-room / digital twin</div>
+
+    <div class="rowlab">Leads with</div>
+    <div class="cell">Typography &amp; grid</div>
+    <div class="cell">Photography &amp; film</div>
+    <div class="cell">Interaction &amp; data</div>
+
+    <div class="rowlab">Emotional note</div>
+    <div class="cell">Authority, rigor, trust</div>
+    <div class="cell">Awe, prestige, emotion</div>
+    <div class="cell">Innovation, scale, future</div>
+
+    <div class="rowlab">Asset dependency</div>
+    <div class="cell">Low — works with what exists</div>
+    <div class="cell">High — needs a photo/film shoot</div>
+    <div class="cell">Medium–High — needs data + build</div>
+
+    <div class="rowlab">Build ambition</div>
+    <div class="cell">Moderate</div>
+    <div class="cell">Moderate–High</div>
+    <div class="cell">High</div>
+
+    <div class="rowlab">Risk profile</div>
+    <div class="cell">Safe, evergreen, timeless</div>
+    <div class="cell">Premium, image-dependent</div>
+    <div class="cell">Boldest, most differentiating</div>
+  </div>
+</section>
+
+<!-- ============ RECOMMENDATION ============ -->
+<section class="pad reco" data-screen-label="Recommendation">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:0;">
+      <div><span class="mono idx">07 — Our recommendation</span></div>
+      <div>
+        <h2>Build the <em>Blueprint</em> as the system. Borrow the <em>Monument's</em> imagery. Reserve the <em>Living System</em> for the projects flagship.</h2>
+        <p class="body">No single direction has to win outright. Our recommendation is a <b>spine + moment</b> strategy: adopt <b>Direction I</b> as the durable design system — its grid, type and restraint give the whole site authority and longevity. Layer in <b>Direction II's</b> cinematic photography on the homepage hero and project case studies for emotional lift. Then deploy <b>Direction III</b> as one unforgettable centrepiece — an interactive map of the firm's 40-year footprint — that earns the press and sets Gulf Consult apart. Start with the direction the firm is most excited to commit to; the others can phase in.</p>
+      </div>
+    </div>
+
+    <div class="steps reveal">
+      <div>
+        <span class="n">NEXT / 01</span>
+        <h4>Pick a lead direction</h4>
+        <p>Choose the territory that feels most like Gulf Consult. We then design a full homepage concept in that direction to pressure-test it.</p>
+      </div>
+      <div>
+        <span class="n">NEXT / 02</span>
+        <h4>Audit the asset library</h4>
+        <p>Inventory existing project photography, drawings, logo and brand files. This decides how much of Direction II is achievable now vs. after a shoot.</p>
+      </div>
+      <div>
+        <span class="n">NEXT / 03</span>
+        <h4>Define the IA</h4>
+        <p>Restructure information around the spine: Firm → Disciplines → Proof → Careers → Contact, bilingual EN/AR from day one.</p>
+      </div>
+      <div>
+        <span class="n">NEXT / 04</span>
+        <h4>Design the flagship screens</h4>
+        <p>Hi-fi homepage, a discipline page, and a signature project case study — the three screens that prove the whole system.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="wrap">
+  <div class="foot-grid">
+    <div>
+      <div class="mono" style="color:var(--copper);margin-bottom:22px;">End of strategy · Phase 01</div>
+      <div class="big display">From a template<br />to a <span class="serif">monument.</span></div>
+    </div>
+    <div class="foot-meta mono">
+      <div>Gulf Consult Architects &amp; Engineers</div>
+      <div>Established 1980 · Al Khobar, KSA</div>
+      <div style="margin-top:14px;color:var(--copper)">Awaiting direction →</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // progress bar
+  const prog=document.getElementById('progress');
+  const onScroll=()=>{
+    const h=document.documentElement;
+    const p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+    prog.style.width=(p*100)+'%';
+  };
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // reveal on scroll
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // direction 3 — generative node field in the mood specimen
+  (function(){
+    const stage=document.getElementById('d3stage');
+    if(!stage)return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const nodes=[];const N=14;
+    for(let i=0;i<N;i++){
+      const d=document.createElement('div');
+      d.className='d3-node';
+      const s=2+Math.random()*5;
+      d.style.width=s+'px';d.style.height=s+'px';
+      const x=Math.random()*100,y=Math.random()*100;
+      d.style.left=x+'%';d.style.top=y+'%';
+      d.style.opacity=(0.3+Math.random()*0.6).toString();
+      stage.appendChild(d);nodes.push({el:d,x,y});
+    }
+    // connect a few nearby nodes with lines
+    for(let i=0;i<nodes.length;i++){
+      for(let j=i+1;j<nodes.length;j++){
+        const a=nodes[i],b=nodes[j];
+        const dx=a.x-b.x,dy=a.y-b.y;const dist=Math.hypot(dx,dy);
+        if(dist<26){
+          const l=document.createElement('div');l.className='d3-line';
+          const ln=document.createElement('div');
+          l.style.left=a.x+'%';l.style.top=a.y+'%';
+          l.style.width=dist+'%';
+          l.style.transform='rotate('+Math.atan2(dy,dx)*-180/Math.PI*-1+'deg)';
+          l.style.opacity='0.4';
+          stage.appendChild(l);
+        }
+      }
+    }
+  })();
+</script>
+</body>
+</html>

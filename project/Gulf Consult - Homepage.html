@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gulf Consult — Engineering Landmarks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    /* brand */
+    --gc-blue:#1E4EB4;
+    --gc-blue-br:#3B72E8;
+    --gc-blue-gl:#5B92FF;
+    --blueprint:#7FB0F0;
+    --ink:#060912;
+    --ink-2:#0A0F1C;
+    --panel:#0E1525;
+    --paper:#E9F0FB;
+    --fg:#DCE5F3;
+    --fg-dim:#8А96AD;
+    --fg-dim:#8893A8;
+    --fg-faint:#566073;
+    --line:rgba(127,176,240,0.14);
+    --line-2:rgba(127,176,240,0.26);
+    /* warm completion accent */
+    --amber:#E68B3E;
+    --amber-br:#FFB061;
+    --gold:#F0C27A;
+    --display:"Space Grotesk",sans-serif;
+    --serif:"Newsreader",Georgia,serif;
+    --mono:"Space Mono",monospace;
+    --ar:"IBM Plex Sans Arabic",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--ink);color:var(--fg);font-family:var(--display);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  ::selection{background:var(--gc-blue-gl);color:#03060d;}
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:var(--mono);font-size:11px;letter-spacing:0.2em;text-transform:uppercase;}
+  .serif{font-family:var(--serif);}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 44px;}
+
+  /* ===== NAV ===== */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:120;display:flex;align-items:center;justify-content:space-between;
+    padding:20px 44px;transition:background .5s,backdrop-filter .5s,border-color .5s;border-bottom:1px solid transparent;}
+  .nav.solid{background:rgba(6,9,18,0.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+  .nav .brand{display:flex;align-items:center;gap:14px;}
+  .nav .mark{width:34px;height:34px;flex:none;}
+  .nav .brand-tx{display:flex;flex-direction:column;line-height:1;}
+  .nav .brand-tx b{font-weight:700;letter-spacing:0.04em;font-size:16px;color:#fff;}
+  .nav .brand-tx span{font-family:var(--ar);font-size:10.5px;color:var(--fg-dim);margin-top:3px;direction:rtl;}
+  .nav .links{display:flex;gap:30px;align-items:center;}
+  .nav .links a{font-size:13px;color:var(--fg-dim);letter-spacing:0.02em;transition:color .3s;}
+  .nav .links a:hover{color:#fff;}
+  .nav .cta{border:1px solid var(--line-2);padding:10px 18px;border-radius:2px;font-size:12px;letter-spacing:0.04em;color:#fff;transition:.3s;}
+  .nav .cta:hover{background:var(--gc-blue);border-color:var(--gc-blue);}
+  @media(max-width:860px){.nav .links{display:none;}}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding-bottom:54px;}
+  .hero-grid{position:absolute;inset:0;z-index:0;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:74px 74px;
+    mask-image:radial-gradient(ellipse 90% 80% at 50% 30%,#000 20%,transparent 78%);
+    animation:gridDrift 36s linear infinite;}
+  @keyframes gridDrift{to{background-position:74px 74px;}}
+  .hero-glow{position:absolute;z-index:0;width:1100px;height:1100px;left:50%;top:8%;transform:translateX(-50%);
+    background:radial-gradient(circle,rgba(30,78,180,0.5),rgba(30,78,180,0.14) 38%,transparent 66%);filter:blur(20px);}
+  .hero-mark{position:absolute;z-index:0;right:-6%;top:50%;transform:translateY(-50%);width:760px;max-width:62vw;opacity:0.5;
+    pointer-events:none;}
+  .hero-top{position:absolute;top:122px;left:0;right:0;z-index:2;}
+  .hero-top .wrap{display:flex;justify-content:space-between;color:var(--fg-faint);gap:20px;flex-wrap:wrap;}
+  .hero-content{position:relative;z-index:2;}
+  .eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--blueprint);margin-bottom:30px;}
+  .eyebrow .ln{width:46px;height:1px;background:var(--blueprint);}
+  .hero h1{font-weight:500;font-size:clamp(32px,4.7vw,66px);line-height:1.05;letter-spacing:-0.03em;color:#fff;text-wrap:balance;}
+  .hero h1 .it{font-family:var(--serif);font-style:italic;font-weight:300;color:var(--blueprint);}
+  .hero h1 .dim{color:var(--fg-dim);font-weight:400;}
+  .hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:54px;flex-wrap:wrap;}
+  .hero-lead{max-width:440px;color:var(--fg-dim);font-size:17px;line-height:1.55;font-family:var(--display);}
+  .hero-lead b{color:var(--fg);font-weight:500;}
+  .scrollcue{display:flex;align-items:center;gap:12px;color:var(--fg-faint);}
+  .scrollcue .bar{width:1px;height:46px;background:var(--line-2);position:relative;overflow:hidden;}
+  .scrollcue .bar::after{content:"";position:absolute;top:-46px;left:0;width:1px;height:46px;background:var(--gc-blue-gl);animation:drop 2.4s cubic-bezier(.4,0,.2,1) infinite;}
+  @keyframes drop{0%{top:-46px}62%,100%{top:46px}}
+
+  /* ===== CINEMA / CENTERPIECE ===== */
+  .cinema{position:relative;height:620vh;background:var(--ink);}
+  .cinema-sticky{position:sticky;top:0;height:100vh;overflow:hidden;}
+  .atmos{position:absolute;inset:0;z-index:0;transition:none;}
+  .grid-layer{position:absolute;inset:0;z-index:1;
+    background-image:linear-gradient(rgba(127,176,240,0.5) 1px,transparent 1px),linear-gradient(90deg,rgba(127,176,240,0.5) 1px,transparent 1px);
+    background-size:48px 48px;opacity:0;mask-image:radial-gradient(ellipse 95% 95% at 46% 56%,#000 40%,transparent 86%);}
+  .vignette{position:absolute;inset:0;z-index:5;pointer-events:none;
+    background:radial-gradient(ellipse 80% 80% at 50% 45%,transparent 52%,rgba(3,5,11,0.66) 100%);}
+  .stage-svg{position:absolute;inset:0;z-index:3;width:100%;height:100%;}
+  .photo-host{position:absolute;inset:0;z-index:2;}
+
+  /* HUD */
+  .hud{position:absolute;inset:0;z-index:8;pointer-events:none;}
+  .hud-wrap{max-width:1320px;margin:0 auto;padding:0 44px;height:100%;position:relative;}
+  /* spine */
+  .spine{position:absolute;left:44px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:0;}
+  .spine .step{display:flex;align-items:center;gap:14px;padding:13px 0;opacity:0.34;transition:opacity .5s;}
+  .spine .step.on{opacity:1;}
+  .spine .num{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;color:var(--fg-dim);width:26px;}
+  .spine .step.on .num{color:var(--gc-blue-gl);}
+  .spine .label{font-family:var(--mono);font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--fg-dim);}
+  .spine .step.on .label{color:#fff;}
+  .spine .tick{width:22px;height:1px;background:var(--line-2);transition:.5s;}
+  .spine .step.on .tick{width:40px;background:var(--gc-blue-gl);}
+  .spine.warm .step.on .num,.spine.warm .step.on .tick{color:var(--amber-br);background:var(--amber-br);}
+
+  /* caption */
+  .captions{position:absolute;right:44px;bottom:160px;width:min(480px,42vw);text-align:right;}
+  .cap{position:absolute;right:0;bottom:0;opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s;}
+  .cap.on{opacity:1;transform:none;}
+  .cap .idx{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--blueprint);margin-bottom:16px;}
+  .cap h2{font-weight:600;font-size:clamp(34px,5vw,62px);letter-spacing:-0.03em;line-height:0.96;color:#fff;}
+  .cap h2 .it{font-family:var(--serif);font-style:italic;font-weight:300;}
+  .cap p{margin-top:16px;color:var(--fg-dim);font-size:16px;line-height:1.5;}
+  .cap.warm .idx{color:var(--gold);}
+
+  /* readout */
+  .readout{position:absolute;left:44px;bottom:40px;color:var(--fg-faint);transition:opacity .5s;}
+  .readout .bar{width:200px;height:2px;background:var(--line);margin-top:10px;position:relative;}
+  .readout .bar i{position:absolute;left:0;top:0;height:100%;width:0;background:var(--gc-blue-gl);}
+  .topcoord{position:absolute;right:44px;top:40px;color:var(--fg-faint);text-align:right;}
+
+  /* stats overlay (completion) — lower-third band, below tower base */
+  .impact{position:absolute;left:44px;right:44px;bottom:34px;top:auto;transform:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    opacity:0;transition:opacity .6s;pointer-events:none;padding-top:24px;border-top:1px solid rgba(240,194,122,0.28);}
+  .impact.on{opacity:1;}
+  .impact .stat{padding:0 22px;border-left:1px solid rgba(240,194,122,0.22);}
+  .impact .stat:first-child{border-left:none;}
+  .impact .v{font-weight:600;font-size:clamp(30px,4.4vw,58px);letter-spacing:-0.03em;color:#fff;line-height:1;}
+  .impact .v small{font-size:0.42em;color:var(--gold);font-weight:500;margin-left:4px;}
+  .impact .k{font-family:var(--mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-top:14px;}
+  @media(max-width:860px){
+    .spine{display:none;}
+    .captions{right:24px;left:24px;width:auto;bottom:104px;}
+    .impact{grid-template-columns:repeat(2,1fr);gap:30px 0;left:24px;right:24px;}
+    .impact .stat:nth-child(3){border-left:none;}
+    .readout,.topcoord{left:24px;}
+    .topcoord{right:24px;}
+  }
+
+  /* project tag at completion */
+  .proj-tag{position:absolute;left:44px;top:120px;opacity:0;transform:translateY(14px);transition:.6s;}
+  .proj-tag.on{opacity:1;transform:none;}
+  .proj-tag .nm{font-weight:600;font-size:22px;color:#fff;letter-spacing:-0.01em;}
+  .proj-tag .lo{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--gold);margin-top:7px;text-transform:uppercase;}
+  /* video chip */
+  .video-chip{position:absolute;right:44px;top:118px;width:230px;opacity:0;transform:translateY(14px);transition:.6s;pointer-events:auto;}
+  .video-chip.on{opacity:1;transform:none;}
+  .video-chip image-slot{display:block;width:100%;height:130px;border:1px solid rgba(240,194,122,0.4);}
+  .video-chip .pl{display:flex;align-items:center;gap:10px;margin-top:10px;color:var(--gold);font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;}
+  .video-chip .pl .pbtn{width:24px;height:24px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .video-chip .pl .pbtn::after{content:"";border-left:6px solid var(--gold);border-top:4px solid transparent;border-bottom:4px solid transparent;margin-left:2px;}
+  @media(max-width:860px){.video-chip{display:none;}.proj-tag{top:96px;left:24px;}}
+
+  /* ===== PROOF / CLOSING ===== */
+  .proof{position:relative;background:linear-gradient(180deg,#0A0F1C,#060912);padding:130px 0 0;border-top:1px solid var(--line);}
+  .proof .head{display:grid;grid-template-columns:200px 1fr;gap:40px;}
+  .proof .idx{color:var(--gc-blue-gl);}
+  .proof h2{font-size:clamp(30px,4.6vw,58px);font-weight:500;letter-spacing:-0.03em;color:#fff;line-height:1.0;}
+  .proof .lede{margin-top:24px;max-width:560px;color:var(--fg-dim);font-size:19px;line-height:1.5;}
+  .marquee{margin-top:84px;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+  .marquee .row{display:flex;gap:54px;width:max-content;animation:scrollx 38s linear infinite;}
+  .marquee .row span{font-weight:500;font-size:30px;color:var(--fg-faint);letter-spacing:-0.01em;display:flex;align-items:center;gap:54px;white-space:nowrap;}
+  .marquee .row span::after{content:"";width:7px;height:7px;background:var(--gc-blue);border-radius:50%;}
+  @keyframes scrollx{to{transform:translateX(-50%);}}
+
+  .disc{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);margin-top:0;}
+  .disc > div{background:var(--ink);padding:48px 40px 56px;transition:background .4s;}
+  .disc > div:hover{background:var(--ink-2);}
+  .disc .n{font-family:var(--mono);font-size:11px;color:var(--gc-blue-gl);letter-spacing:0.14em;}
+  .disc h3{font-weight:600;font-size:25px;color:#fff;margin:20px 0 12px;letter-spacing:-0.01em;}
+  .disc p{color:var(--fg-dim);font-size:15px;line-height:1.55;}
+  @media(max-width:860px){.proof .head{grid-template-columns:1fr;}.disc{grid-template-columns:1fr;}}
+
+  /* CTA */
+  .cta-band{padding:150px 0;text-align:center;position:relative;overflow:hidden;}
+  .cta-band .glow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:900px;height:600px;
+    background:radial-gradient(ellipse,rgba(30,78,180,0.4),transparent 65%);filter:blur(10px);}
+  .cta-band h2{position:relative;font-weight:500;font-size:clamp(36px,6.4vw,90px);letter-spacing:-0.04em;color:#fff;line-height:0.96;}
+  .cta-band h2 .it{font-family:var(--serif);font-style:italic;font-weight:300;color:var(--blueprint);}
+  .cta-band .btn{position:relative;display:inline-flex;align-items:center;gap:14px;margin-top:46px;background:var(--gc-blue);color:#fff;
+    padding:18px 32px;border-radius:2px;font-size:15px;letter-spacing:0.02em;transition:.3s;}
+  .cta-band .btn:hover{background:var(--gc-blue-br);gap:20px;}
+  .cta-band .btn .ar{font-size:18px;}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:64px 0 50px;}
+  .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;}
+  .foot .brand{display:flex;align-items:center;gap:14px;}
+  .foot .brand img{width:30px;}
+  .foot .brand b{color:#fff;font-weight:700;letter-spacing:0.04em;font-size:15px;}
+  .foot .meta{color:var(--fg-faint);text-align:right;font-family:var(--mono);font-size:11px;letter-spacing:0.08em;line-height:1.9;}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav" id="nav">
+  <a class="brand" href="#top">
+    <svg class="mark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <path d="M16 22 H84 L78 30 H22 Z" fill="#3B72E8"/>
+      <path d="M24 34 H76 L71 41 H29 Z" fill="#2C5ED0"/>
+      <path d="M31 45 H69 L50 86 Z" fill="#1E4EB4"/>
+      <path d="M50 86 L50 56 L69 45 Z" fill="#2C5ED0"/>
+      <path d="M37 52 L50 52 L50 64 Z" fill="#5B92FF"/>
+    </svg>
+    <span class="brand-tx"><b>GULF CONSULT</b><span>مكتب الخليج للاستشارات الهندسية</span></span>
+  </a>
+  <div class="links">
+    <a href="#cinema">The Project</a>
+    <a href="#proof">Expertise</a>
+    <a href="#proof">Projects</a>
+    <a href="#cta">Contact</a>
+  </div>
+  <a class="cta" href="#cta">Start a project</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="top" data-screen-label="Hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <svg class="hero-mark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+    <path d="M16 22 H84 L78 30 H22 Z" fill="#1E4EB4" opacity="0.7"/>
+    <path d="M24 34 H76 L71 41 H29 Z" fill="#1E4EB4" opacity="0.55"/>
+    <path d="M31 45 H69 L50 86 Z" fill="#1E4EB4"/>
+    <path d="M50 86 L50 56 L69 45 Z" fill="#2C5ED0"/>
+    <path d="M37 52 L50 52 L50 64 Z" fill="#5B92FF"/>
+  </svg>
+  <div class="hero-top">
+    <div class="wrap">
+      <span class="mono">Architects &amp; Engineers</span>
+      <span class="mono">Established 1980 · Al Khobar, KSA</span>
+      <span class="mono">Eastern Province → The Kingdom</span>
+    </div>
+  </div>
+  <div class="hero-content wrap">
+    <span class="eyebrow mono"><span class="ln"></span>Four decades of building proof</span>
+    <h1>We don't draw buildings.<br />We <span class="it">engineer</span> the <span class="it">landmarks</span><br />a nation <span class="dim">grows around.</span></h1>
+    <div class="hero-foot">
+      <p class="hero-lead">From the first line of a master plan to the day a city moves in — <b>Gulf Consult takes a vision the whole way.</b> Scroll to watch one project become real.</p>
+      <div class="scrollcue mono"><span class="bar"></span>Scroll to begin · Vision → Landmark</div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== CINEMA CENTERPIECE ===== -->
+<section class="cinema" id="cinema" data-screen-label="Signature Scroll Experience">
+  <div class="cinema-sticky" id="sticky">
+    <div class="atmos" id="atmos"></div>
+    <div class="grid-layer" id="gridLayer"></div>
+    <div class="photo-host" id="photoHost"></div>
+    <svg class="stage-svg" id="stage" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+    <div class="vignette"></div>
+
+    <div class="hud">
+      <div class="hud-wrap">
+        <!-- phase spine -->
+        <div class="spine" id="spine">
+          <div class="step" data-step="0"><span class="num">01</span><span class="tick"></span><span class="label">Vision</span></div>
+          <div class="step" data-step="1"><span class="num">02</span><span class="tick"></span><span class="label">Planning</span></div>
+          <div class="step" data-step="2"><span class="num">03</span><span class="tick"></span><span class="label">Engineering</span></div>
+          <div class="step" data-step="3"><span class="num">04</span><span class="tick"></span><span class="label">Construction</span></div>
+          <div class="step" data-step="4"><span class="num">05</span><span class="tick"></span><span class="label">Landmark</span></div>
+        </div>
+
+        <!-- project tag (completion) -->
+        <div class="proj-tag" id="projTag">
+          <div class="nm">Marsa Tower</div>
+          <div class="lo">Representative flagship · Al Khobar Waterfront</div>
+        </div>
+
+        <!-- video chip (completion) -->
+        <div class="video-chip" id="videoChip">
+          <image-slot id="cinema-film" shape="rect" placeholder="Drop drone / project film"></image-slot>
+          <div class="pl"><span class="pbtn"></span>Project film · 02:14</div>
+        </div>
+
+        <!-- captions -->
+        <div class="captions" id="captions">
+          <div class="cap" data-cap="0">
+            <div class="idx">01 / 05 — VISION</div>
+            <h2>It begins as an <span class="it">idea</span>.</h2>
+            <p>A site, a brief, and an ambition bigger than the plot. Before anything is drawn, we frame what the place could become.</p>
+          </div>
+          <div class="cap" data-cap="1">
+            <div class="idx">02 / 05 — PLANNING</div>
+            <h2>The idea finds its <span class="it">ground</span>.</h2>
+            <p>Master planning, orientation, circulation, context. The blueprint sets the rules the entire project will live by.</p>
+          </div>
+          <div class="cap" data-cap="2">
+            <div class="idx">03 / 05 — ENGINEERING</div>
+            <h2>Every line becomes a <span class="it">decision</span>.</h2>
+            <p>Structure, systems, loads and tolerances. Civil, structural, MEP — the disciplines that turn a drawing into something that stands.</p>
+          </div>
+          <div class="cap" data-cap="3">
+            <div class="idx">04 / 05 — CONSTRUCTION</div>
+            <h2>The drawing <span class="it">rises</span>.</h2>
+            <p>Floor by floor, the model becomes mass. We supervise the build so the thing that gets made is the thing that was designed.</p>
+          </div>
+          <div class="cap warm" data-cap="4">
+            <div class="idx">05 / 05 — LANDMARK</div>
+            <h2>A vision the city now <span class="it">lives in</span>.</h2>
+            <p>Delivered, occupied, real. This is what forty years of Gulf Consult looks like — multiplied across the Kingdom.</p>
+          </div>
+        </div>
+
+        <!-- impact stats (completion) -->
+        <div class="impact" id="impact">
+          <div class="stat"><div class="v" data-to="312" data-suffix=" m">0</div><div class="k">Tower height</div></div>
+          <div class="stat"><div class="v" data-to="74">0</div><div class="k">Floors delivered</div></div>
+          <div class="stat"><div class="v" data-to="186" data-suffix="K m²">0</div><div class="k">Gross floor area</div></div>
+          <div class="stat"><div class="v" data-to="2026">0</div><div class="k">Year completed</div></div>
+        </div>
+
+        <!-- readout -->
+        <div class="readout">
+          <div class="mono" id="readoutTx">PHASE 01 / VISION</div>
+          <div class="bar"><i id="readoutBar"></i></div>
+        </div>
+        <div class="topcoord mono" id="topCoord">N 26.28° · E 50.20° &nbsp; SCALE 1:1</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROOF / CLOSING ===== -->
+<section class="proof" id="proof" data-screen-label="Proof">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="mono idx">06 — The proof</span></div>
+      <div>
+        <h2>One story, told<br />hundreds of times.</h2>
+        <p class="lede">That journey — vision to landmark — is the work. Across four decades and the industrial heart of the Kingdom, Gulf Consult has run it from the first line to the ribbon-cutting.</p>
+      </div>
+    </div>
+  </div>
+  <div class="marquee">
+    <div class="row">
+      <span>Land Rig · Ras Al Khair</span><span>TEDA Industrial City · Dammam</span><span>Aasia Allied Factories · Jubail</span><span>Al-Jomiah Bottling Plant · Hafer Al-Batin</span>
+      <span>Land Rig · Ras Al Khair</span><span>TEDA Industrial City · Dammam</span><span>Aasia Allied Factories · Jubail</span><span>Al-Jomiah Bottling Plant · Hafer Al-Batin</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="disc">
+      <div>
+        <div class="n">01 — Engineering</div>
+        <h3>Civil · Structural · MEP</h3>
+        <p>Reinforced concrete and steel, mechanical, electrical and environmental systems — the load-bearing discipline behind every project.</p>
+      </div>
+      <div>
+        <div class="n">02 — Architecture &amp; Planning</div>
+        <h3>From master plan to detail</h3>
+        <p>Community planning, site development, architecture, interior and landscape — functional design with an architectural outlook.</p>
+      </div>
+      <div>
+        <div class="n">03 — Project Management</div>
+        <h3>Delivered, supervised, real</h3>
+        <p>Comprehensive project management and construction supervision that carries the design intact from drawing to handover.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-band" id="cta" data-screen-label="CTA">
+  <div class="glow"></div>
+  <div class="wrap">
+    <h2>Have a vision?<br />Let's <span class="it">engineer</span> it.</h2>
+    <a class="btn" href="#top">Start a project <span class="ar">→</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand">
+      <img src="assets/gc-logo.png" alt="Gulf Consult" style="height:24px;width:auto;" />
+    </div>
+    <div class="meta">
+      Gulf Consult Architects &amp; Engineers · Est. 1980<br />
+      Firas Ibn Al-Nudur St · Al Khobar · Saudi Arabia<br />
+      admin@gc-eng.com · +966 13 898 7080
+    </div>
+  </div>
+</footer>
+
+<script src="assets/image-slot.js"></script>
+<script src="scroll-stage.js"></script>
+</body>
+</html>
